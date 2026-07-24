@@ -1,0 +1,5 @@
+2026-07-25 00:40:18,621 - ERROR - Branch not found.
+Traceback (most recent call last):
+  File "/Users/harshalchelikani/Documents/MR_Training/Hands on Exercise/Enterprise_Banking and Loan Management System/services/account_service.py", line 49, in open_account
+    raise Exception("Branch not found.")
+Exception: Branch not found.
