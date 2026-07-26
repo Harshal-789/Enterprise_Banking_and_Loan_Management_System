@@ -1,2 +1,36 @@
 2026-07-23 22:50:44,017 - INFO - Customer Registered Successfully. Customer ID: 1
 2026-07-25 00:38:23,493 - INFO - Viewed All Customers.
+2026-07-25 10:08:07,896 - INFO - Viewed All Customers.
+2026-07-25 10:12:08,356 - INFO - Viewed All Customers.
+2026-07-25 10:12:46,266 - INFO - Customer Activated. Customer ID: 1
+2026-07-26 13:30:33,584 - INFO - Branch Created Successfully : 1
+2026-07-26 13:31:29,082 - INFO - Branch Created Successfully : 2
+2026-07-26 13:32:39,765 - INFO - Branch Deactivated : 2
+2026-07-26 13:32:55,783 - INFO - Branch Activated : 2
+2026-07-26 13:33:05,325 - INFO - Viewed All Branches.
+2026-07-26 13:45:10,515 - INFO - Viewed All Customers.
+2026-07-26 13:46:01,124 - INFO - Viewed All Customers.
+2026-07-26 13:57:38,331 - INFO - Customer Registered Successfully. Customer ID: 2
+2026-07-26 13:58:41,157 - INFO - Customer Registered Successfully. Customer ID: 3
+2026-07-26 13:59:35,197 - INFO - Customer Registered Successfully. Customer ID: 4
+2026-07-26 14:01:55,933 - INFO - Customer Registered Successfully. Customer ID: 5
+2026-07-26 14:03:28,542 - INFO - Customer Activated. Customer ID: 2
+2026-07-26 14:03:53,237 - INFO - Customer Deactivated. Customer ID: 4
+2026-07-26 14:04:17,058 - INFO - Customer Deactivated. Customer ID: 5
+2026-07-26 14:07:05,275 - INFO - Account Created Successfully. Account ID: 1
+2026-07-26 14:08:05,895 - INFO - Account Created Successfully. Account ID: 2
+2026-07-26 14:08:23,864 - INFO - Account Activated: ACC2464470505
+2026-07-26 14:12:50,385 - INFO - Viewed All Accounts.
+2026-07-26 14:13:52,726 - INFO - Account Frozen: ACC9078986707
+2026-07-26 14:14:34,961 - INFO - Withdrawal Successful : TXN20260726141434688
+2026-07-26 14:15:02,893 - INFO - Deposit Successful : TXN20260726141502647
+2026-07-26 14:15:17,016 - INFO - Viewed Last 2 Transactions : ACC9078986707
+2026-07-26 14:17:20,841 - INFO - Fund Transfer Successful : TRF20260726141720939
+2026-07-26 14:17:42,462 - INFO - Viewed Transfer History : ACC2464470505
+2026-07-26 14:17:55,925 - INFO - Viewed Daily Transaction Report.
+2026-07-26 14:18:38,653 - INFO - Viewed Account Balance Report.
+2026-07-26 14:19:38,485 - INFO - Viewed Customer Summary Report.
+2026-07-26 14:21:28,260 - INFO - Viewed Branch Wise Deposit Report.
+2026-07-26 14:22:04,207 - INFO - Viewed Customer Summary Report.
+2026-07-26 14:22:08,021 - INFO - Viewed Account Balance Report.
+2026-07-26 14:22:21,591 - INFO - Viewed Customer Summary Report.

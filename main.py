@@ -1,3 +1,16 @@
+from fastapi import FastAPI
+
+from api.customer_api import router as customer_router
+from api.branch_api import router as branch_router
+
+app = FastAPI(
+    title="Enterprise Banking and Loan Management System API",
+    version="1.0.0"
+)
+
+app.include_router(customer_router)
+app.include_router(branch_router)
+
 from services.customer_service import (
     register_customer,
     update_customer,
@@ -8,9 +21,17 @@ from services.customer_service import (
     activate_customer
 )
 
+from services.branch_service import (
+    add_branch,
+    search_branch,
+    update_branch,
+    activate_branch,
+    deactivate_branch,
+    view_all_branches
+)
+
 from services.account_service import (
     open_account,
-    link_account_to_customer,
     view_account_balance,
     freeze_account,
     activate_account,
@@ -48,6 +69,14 @@ from services.report_service import (
 )
 
 
+def get_choice():
+    try:
+        return int(input("Enter Choice: "))
+    except ValueError:
+        print("Please enter a valid number.")
+        return -1
+
+
 def customer_menu():
 
     while True:
@@ -62,7 +91,7 @@ def customer_menu():
         print("7. Activate Customer")
         print("8. Back")
 
-        choice = int(input("Enter Choice: "))
+        choice = get_choice()
 
         if choice == 1:
             register_customer()
@@ -92,40 +121,76 @@ def customer_menu():
             print("Invalid Choice.")
 
 
+def branch_menu():
+
+    while True:
+
+        print("\n========== BRANCH MANAGEMENT ==========")
+        print("1. Add Branch")
+        print("2. Search Branch")
+        print("3. Update Branch")
+        print("4. Activate Branch")
+        print("5. Deactivate Branch")
+        print("6. View All Branches")
+        print("7. Back")
+
+        choice = get_choice()
+
+        if choice == 1:
+            add_branch()
+
+        elif choice == 2:
+            search_branch()
+
+        elif choice == 3:
+            update_branch()
+
+        elif choice == 4:
+            activate_branch()
+
+        elif choice == 5:
+            deactivate_branch()
+
+        elif choice == 6:
+            view_all_branches()
+
+        elif choice == 7:
+            break
+
+        else:
+            print("Invalid Choice.")
+
+
 def account_menu():
 
     while True:
 
         print("\n========== ACCOUNT MANAGEMENT ==========")
         print("1. Open Account")
-        print("2. Link Account To Customer")
-        print("3. View Account Balance")
-        print("4. Freeze Account")
-        print("5. Activate Account")
-        print("6. View All Accounts")
-        print("7. Back")
+        print("2. View Account Balance")
+        print("3. Freeze Account")
+        print("4. Activate Account")
+        print("5. View All Accounts")
+        print("6. Back")
 
-        choice = int(input("Enter Choice: "))
+        choice = get_choice()
 
         if choice == 1:
             open_account()
 
         elif choice == 2:
-            link_account_to_customer()
-
-        elif choice == 3:
             view_account_balance()
 
-        elif choice == 4:
+        elif choice == 3:
             freeze_account()
 
-        elif choice == 5:
+        elif choice == 4:
             activate_account()
 
-        elif choice == 6:
+        elif choice == 5:
             view_all_accounts()
 
-        elif choice == 7:
+        elif choice == 6:
             break
 
         else:
@@ -143,7 +208,7 @@ def transaction_menu():
         print("4. View Last N Transactions")
         print("5. Back")
 
-        choice = int(input("Enter Choice: "))
+        choice = get_choice()
 
         if choice == 1:
             deposit_money()
@@ -173,7 +238,7 @@ def fund_transfer_menu():
         print("2. View Transfer History")
         print("3. Back")
 
-        choice = int(input("Enter Choice: "))
+        choice = get_choice()
 
         if choice == 1:
             transfer_funds()
@@ -201,7 +266,7 @@ def loan_menu():
         print("6. View All Loans")
         print("7. Back")
 
-        choice = int(input("Enter Choice: "))
+        choice = get_choice()
 
         if choice == 1:
             apply_loan()
@@ -241,7 +306,7 @@ def report_menu():
         print("6. Customer Summary Report")
         print("7. Back")
 
-        choice = int(input("Enter Choice: "))
+        choice = get_choice()
 
         if choice == 1:
             daily_transaction_report()
@@ -275,37 +340,40 @@ def main():
         print("\n==============================================")
         print(" ENTERPRISE BANKING AND LOAN MANAGEMENT SYSTEM ")
         print("==============================================")
-
         print("1. Customer Management")
-        print("2. Account Management")
-        print("3. Transaction Management")
-        print("4. Fund Transfer")
-        print("5. Loan Management")
-        print("6. Reports")
-        print("7. Exit")
+        print("2. Branch Management")
+        print("3. Account Management")
+        print("4. Transaction Management")
+        print("5. Fund Transfer")
+        print("6. Loan Management")
+        print("7. Reports")
+        print("8. Exit")
 
-        choice = int(input("Enter Choice: "))
+        choice = get_choice()
 
         if choice == 1:
             customer_menu()
 
         elif choice == 2:
-            account_menu()
+            branch_menu()
 
         elif choice == 3:
-            transaction_menu()
+            account_menu()
 
         elif choice == 4:
-            fund_transfer_menu()
+            transaction_menu()
 
         elif choice == 5:
-            loan_menu()
+            fund_transfer_menu()
 
         elif choice == 6:
-            report_menu()
+            loan_menu()
 
         elif choice == 7:
-            print("Thank You for Using Enterprise Banking and Loan Management System.")
+            report_menu()
+
+        elif choice == 8:
+            print("\nThank You for Using Enterprise Banking and Loan Management System.")
             break
 
         else:
