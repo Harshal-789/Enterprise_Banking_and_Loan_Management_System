@@ -10,6 +10,12 @@ router = APIRouter(
     tags=["Account Management"]
 )
 
+@router.get("/")
+def get_accounts():
+    return {
+        "message": "Account API Working"
+    }
+
 
 def get_db():
     db = SessionLocal()
